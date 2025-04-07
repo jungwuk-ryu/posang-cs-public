@@ -83,12 +83,12 @@ namespace Client
             this.searchButton = new System.Windows.Forms.Button();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.resultBtnTableLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
+            this.schZoneC2Btn = new System.Windows.Forms.Button();
+            this.schZoneB2Btn = new System.Windows.Forms.Button();
+            this.schZoneA2Btn = new System.Windows.Forms.Button();
+            this.schZoneC1Btn = new System.Windows.Forms.Button();
+            this.schZoneB1Btn = new System.Windows.Forms.Button();
+            this.schZoneA1Btn = new System.Windows.Forms.Button();
             this.tableLayoutPanel19 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel20 = new System.Windows.Forms.TableLayoutPanel();
             this.value7HeaderLb1 = new System.Windows.Forms.Label();
@@ -119,7 +119,7 @@ namespace Client
             this.value9HeaderLb = new System.Windows.Forms.Label();
             this.tableLayoutPanel30 = new System.Windows.Forms.TableLayoutPanel();
             this.value9DtLb = new System.Windows.Forms.Label();
-            this.dtcDtLb = new System.Windows.Forms.Label();
+            this.value8DtLb = new System.Windows.Forms.Label();
             this.value7DtLb = new System.Windows.Forms.Label();
             this.centerflowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.picTimetableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -928,12 +928,12 @@ namespace Client
             this.resultBtnTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.resultBtnTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.resultBtnTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.resultBtnTableLayout.Controls.Add(this.button7, 2, 1);
-            this.resultBtnTableLayout.Controls.Add(this.button6, 1, 1);
-            this.resultBtnTableLayout.Controls.Add(this.button5, 0, 1);
-            this.resultBtnTableLayout.Controls.Add(this.button4, 2, 0);
-            this.resultBtnTableLayout.Controls.Add(this.button3, 1, 0);
-            this.resultBtnTableLayout.Controls.Add(this.button2, 0, 0);
+            this.resultBtnTableLayout.Controls.Add(this.schZoneC2Btn, 2, 1);
+            this.resultBtnTableLayout.Controls.Add(this.schZoneB2Btn, 1, 1);
+            this.resultBtnTableLayout.Controls.Add(this.schZoneA2Btn, 0, 1);
+            this.resultBtnTableLayout.Controls.Add(this.schZoneC1Btn, 2, 0);
+            this.resultBtnTableLayout.Controls.Add(this.schZoneB1Btn, 1, 0);
+            this.resultBtnTableLayout.Controls.Add(this.schZoneA1Btn, 0, 0);
             this.resultBtnTableLayout.Location = new System.Drawing.Point(3, 3);
             this.resultBtnTableLayout.Name = "resultBtnTableLayout";
             this.resultBtnTableLayout.RowCount = 2;
@@ -942,72 +942,77 @@ namespace Client
             this.resultBtnTableLayout.Size = new System.Drawing.Size(230, 48);
             this.resultBtnTableLayout.TabIndex = 0;
             // 
-            // button7
+            // schZoneC2Btn
             // 
-            this.button7.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button7.Location = new System.Drawing.Point(152, 24);
-            this.button7.Margin = new System.Windows.Forms.Padding(0);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(78, 24);
-            this.button7.TabIndex = 5;
-            this.button7.Text = "[REDACTED]";
-            this.button7.UseVisualStyleBackColor = true;
+            this.schZoneC2Btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.schZoneC2Btn.Location = new System.Drawing.Point(152, 24);
+            this.schZoneC2Btn.Margin = new System.Windows.Forms.Padding(0);
+            this.schZoneC2Btn.Name = "schZoneC2Btn";
+            this.schZoneC2Btn.Size = new System.Drawing.Size(78, 24);
+            this.schZoneC2Btn.TabIndex = 5;
+            this.schZoneC2Btn.Text = "[REDACTED]";
+            this.schZoneC2Btn.UseVisualStyleBackColor = true;
+            this.schZoneC2Btn.Click += new System.EventHandler(this.SchRadarButtonClick);
             // 
-            // button6
+            // schZoneB2Btn
             // 
-            this.button6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button6.Location = new System.Drawing.Point(76, 24);
-            this.button6.Margin = new System.Windows.Forms.Padding(0);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(76, 24);
-            this.button6.TabIndex = 4;
-            this.button6.Text = "[REDACTED]";
-            this.button6.UseVisualStyleBackColor = true;
+            this.schZoneB2Btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.schZoneB2Btn.Location = new System.Drawing.Point(76, 24);
+            this.schZoneB2Btn.Margin = new System.Windows.Forms.Padding(0);
+            this.schZoneB2Btn.Name = "schZoneB2Btn";
+            this.schZoneB2Btn.Size = new System.Drawing.Size(76, 24);
+            this.schZoneB2Btn.TabIndex = 4;
+            this.schZoneB2Btn.Text = "[REDACTED]";
+            this.schZoneB2Btn.UseVisualStyleBackColor = true;
+            this.schZoneB2Btn.Click += new System.EventHandler(this.SchRadarButtonClick);
             // 
-            // button5
+            // schZoneA2Btn
             // 
-            this.button5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button5.Location = new System.Drawing.Point(0, 24);
-            this.button5.Margin = new System.Windows.Forms.Padding(0);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(76, 24);
-            this.button5.TabIndex = 3;
-            this.button5.Text = "[REDACTED]";
-            this.button5.UseVisualStyleBackColor = true;
+            this.schZoneA2Btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.schZoneA2Btn.Location = new System.Drawing.Point(0, 24);
+            this.schZoneA2Btn.Margin = new System.Windows.Forms.Padding(0);
+            this.schZoneA2Btn.Name = "schZoneA2Btn";
+            this.schZoneA2Btn.Size = new System.Drawing.Size(76, 24);
+            this.schZoneA2Btn.TabIndex = 3;
+            this.schZoneA2Btn.Text = "[REDACTED]";
+            this.schZoneA2Btn.UseVisualStyleBackColor = true;
+            this.schZoneA2Btn.Click += new System.EventHandler(this.SchRadarButtonClick);
             // 
-            // button4
+            // schZoneC1Btn
             // 
-            this.button4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button4.Location = new System.Drawing.Point(152, 0);
-            this.button4.Margin = new System.Windows.Forms.Padding(0);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(78, 24);
-            this.button4.TabIndex = 2;
-            this.button4.Text = "[REDACTED]";
-            this.button4.UseVisualStyleBackColor = true;
+            this.schZoneC1Btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.schZoneC1Btn.Location = new System.Drawing.Point(152, 0);
+            this.schZoneC1Btn.Margin = new System.Windows.Forms.Padding(0);
+            this.schZoneC1Btn.Name = "schZoneC1Btn";
+            this.schZoneC1Btn.Size = new System.Drawing.Size(78, 24);
+            this.schZoneC1Btn.TabIndex = 2;
+            this.schZoneC1Btn.Text = "[REDACTED]";
+            this.schZoneC1Btn.UseVisualStyleBackColor = true;
+            this.schZoneC1Btn.Click += new System.EventHandler(this.SchRadarButtonClick);
             // 
-            // button3
+            // schZoneB1Btn
             // 
-            this.button3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button3.Location = new System.Drawing.Point(76, 0);
-            this.button3.Margin = new System.Windows.Forms.Padding(0);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(76, 24);
-            this.button3.TabIndex = 1;
-            this.button3.Text = "[REDACTED]";
-            this.button3.UseVisualStyleBackColor = true;
+            this.schZoneB1Btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.schZoneB1Btn.Location = new System.Drawing.Point(76, 0);
+            this.schZoneB1Btn.Margin = new System.Windows.Forms.Padding(0);
+            this.schZoneB1Btn.Name = "schZoneB1Btn";
+            this.schZoneB1Btn.Size = new System.Drawing.Size(76, 24);
+            this.schZoneB1Btn.TabIndex = 1;
+            this.schZoneB1Btn.Text = "[REDACTED]";
+            this.schZoneB1Btn.UseVisualStyleBackColor = true;
+            this.schZoneB1Btn.Click += new System.EventHandler(this.SchRadarButtonClick);
             // 
-            // button2
+            // schZoneA1Btn
             // 
-            this.button2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button2.Enabled = false;
-            this.button2.Location = new System.Drawing.Point(0, 0);
-            this.button2.Margin = new System.Windows.Forms.Padding(0);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(76, 24);
-            this.button2.TabIndex = 0;
-            this.button2.Text = "S";
-            this.button2.UseVisualStyleBackColor = true;
+            this.schZoneA1Btn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.schZoneA1Btn.Location = new System.Drawing.Point(0, 0);
+            this.schZoneA1Btn.Margin = new System.Windows.Forms.Padding(0);
+            this.schZoneA1Btn.Name = "schZoneA1Btn";
+            this.schZoneA1Btn.Size = new System.Drawing.Size(76, 24);
+            this.schZoneA1Btn.TabIndex = 0;
+            this.schZoneA1Btn.Text = "[REDACTED]";
+            this.schZoneA1Btn.UseVisualStyleBackColor = true;
+            this.schZoneA1Btn.Click += new System.EventHandler(this.SchRadarButtonClick);
             // 
             // tableLayoutPanel19
             // 
@@ -1165,7 +1170,6 @@ namespace Client
             this.value3DtLb.Name = "value3DtLb";
             this.value3DtLb.Size = new System.Drawing.Size(107, 32);
             this.value3DtLb.TabIndex = 2;
-            this.value3DtLb.Text = "label20";
             this.value3DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // value3HeaderLb
@@ -1209,7 +1213,6 @@ namespace Client
             this.value4DtLb.Name = "value4DtLb";
             this.value4DtLb.Size = new System.Drawing.Size(107, 32);
             this.value4DtLb.TabIndex = 2;
-            this.value4DtLb.Text = "label21";
             this.value4DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // mfcLb
@@ -1253,7 +1256,6 @@ namespace Client
             this.value5DtLb.Name = "value5DtLb";
             this.value5DtLb.Size = new System.Drawing.Size(107, 32);
             this.value5DtLb.TabIndex = 2;
-            this.value5DtLb.Text = "label23";
             this.value5DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // gainLb
@@ -1297,7 +1299,6 @@ namespace Client
             this.value6DtLb.Name = "value6DtLb";
             this.value6DtLb.Size = new System.Drawing.Size(107, 32);
             this.value6DtLb.TabIndex = 2;
-            this.value6DtLb.Text = "label25";
             this.value6DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pisLb
@@ -1434,7 +1435,7 @@ namespace Client
             this.tableLayoutPanel30.ColumnCount = 1;
             this.tableLayoutPanel30.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel30.Controls.Add(this.value9DtLb, 0, 2);
-            this.tableLayoutPanel30.Controls.Add(this.dtcDtLb, 0, 1);
+            this.tableLayoutPanel30.Controls.Add(this.value8DtLb, 0, 1);
             this.tableLayoutPanel30.Controls.Add(this.value7DtLb, 0, 0);
             this.tableLayoutPanel30.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel30.Location = new System.Drawing.Point(116, 3);
@@ -1453,18 +1454,16 @@ namespace Client
             this.value9DtLb.Name = "value9DtLb";
             this.value9DtLb.Size = new System.Drawing.Size(99, 20);
             this.value9DtLb.TabIndex = 2;
-            this.value9DtLb.Text = "label33";
             this.value9DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // dtcDtLb
+            // value8DtLb
             // 
-            this.dtcDtLb.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dtcDtLb.Location = new System.Drawing.Point(4, 24);
-            this.dtcDtLb.Name = "dtcDtLb";
-            this.dtcDtLb.Size = new System.Drawing.Size(99, 22);
-            this.dtcDtLb.TabIndex = 1;
-            this.dtcDtLb.Text = "label30";
-            this.dtcDtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.value8DtLb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.value8DtLb.Location = new System.Drawing.Point(4, 24);
+            this.value8DtLb.Name = "value8DtLb";
+            this.value8DtLb.Size = new System.Drawing.Size(99, 22);
+            this.value8DtLb.TabIndex = 1;
+            this.value8DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // value7DtLb
             // 
@@ -1473,7 +1472,6 @@ namespace Client
             this.value7DtLb.Name = "value7DtLb";
             this.value7DtLb.Size = new System.Drawing.Size(99, 22);
             this.value7DtLb.TabIndex = 0;
-            this.value7DtLb.Text = "label31";
             this.value7DtLb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // centerflowLayoutPanel
@@ -1862,12 +1860,12 @@ namespace Client
         private System.Windows.Forms.Button searchButton;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.TableLayoutPanel resultBtnTableLayout;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button schZoneC2Btn;
+        private System.Windows.Forms.Button schZoneB2Btn;
+        private System.Windows.Forms.Button schZoneA2Btn;
+        private System.Windows.Forms.Button schZoneC1Btn;
+        private System.Windows.Forms.Button schZoneB1Btn;
+        private System.Windows.Forms.Button schZoneA1Btn;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel19;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel20;
         private System.Windows.Forms.Label value7HeaderLb1;
@@ -1898,7 +1896,7 @@ namespace Client
         private System.Windows.Forms.Label value9HeaderLb;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel30;
         private System.Windows.Forms.Label value9DtLb;
-        private System.Windows.Forms.Label dtcDtLb;
+        private System.Windows.Forms.Label value8DtLb;
         private System.Windows.Forms.Label value7DtLb;
         private System.Windows.Forms.TableLayoutPanel picTimetableLayoutPanel;
         private System.Windows.Forms.Label label38;

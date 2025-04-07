@@ -51,7 +51,7 @@ namespace Server
                         // SEARCHAVG 패킷 처리
                         else if (pid == (byte)PacketID.SEARCHAVG)
                         {
-                            // 요청 데이터(19바이트) 읽기
+                            // 요청 데이터(25바이트) 읽기
                             byte[] reqData = new byte[dtLen];
                             int totalRead = 0;
                             while (totalRead < dtLen)
@@ -80,19 +80,19 @@ namespace Server
                             byte[] searchResult = dm.SearchAvg(cWaveHeight, cRain, cSnow, cSpeedIn, cSpeedOut,
                                                                  cDirection, cSkyIn, cSkyOut, cDateSch, cStartDate, cEndDate);
 
-                            Console.WriteLine("보낼게요");
                             // 응답 헤더 생성: pid는 SEARCHAVG, 데이터 길이는 searchResult.Length
                             byte[] responseHeader = NewHeader((byte)PacketID.SEARCHAVG, searchResult.Length);
-                            Console.WriteLine("헤더 사이즈 : " + responseHeader.Length);
                             stream.Write(responseHeader, 0, responseHeader.Length);
                             // 응답 데이터 전송
-                            Console.WriteLine("데이터 사이즈 : " + searchResult.Length);
+               
                             stream.Write(searchResult, 0, searchResult.Length);
                         }
                     }
                     catch (Exception e) // 개별 패킷 처리 중 예외
                     {
-                        Console.WriteLine("처리되지 않은 예외 : " + e.Message);
+                        Console.WriteLine("처리되지 않은 예외 : " + e.StackTrace);
+                        
+                        
                     }
                 }
             }

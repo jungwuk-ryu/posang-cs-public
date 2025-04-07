@@ -12,7 +12,7 @@ namespace Client.network.packet
 
         public override byte GetDtLen()
         {
-            return 19;
+            return 25;
         }
 
         public override byte GetPID()
@@ -63,7 +63,7 @@ namespace Client.network.packet
         }
 
         /// 헤더 전송 후, 요청 데이터(requestData)를 먼저 보내고, 
-        /// 9*6 (54) 바이트의 응답 데이터를 읽어 처리합니다.
+        /// 응답 데이터를 읽어 처리합니다.
         protected override void ProcessData(NetworkStream stream)
         {
             // 리퀘스트 페이로드 전송

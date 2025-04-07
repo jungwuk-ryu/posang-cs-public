@@ -12,7 +12,9 @@ namespace Client
 {
     public partial class MainForm : Form
     {
+        private SearchPacket schPk;
         private Client cl;
+        private Button[] schBtns = new Button[6];
 
         public MainForm(Client cl)
         {
@@ -24,6 +26,12 @@ namespace Client
                 Console.WriteLine("width : " + ClientSize.Width + ", height : " + ClientSize.Height);
                 centerflowLayoutPanel.Height = ClientSize.Height - 20;
             };
+            schBtns[0] = schZoneA1Btn;
+            schBtns[1] = schZoneA2Btn;
+            schBtns[2] = schZoneB1Btn;
+            schBtns[3] = schZoneB2Btn;
+            schBtns[4] = schZoneC1Btn;
+            schBtns[5] = schZoneC2Btn;
         }
 
         private void SearchButton_Click(object sender, EventArgs e)
@@ -51,7 +59,7 @@ namespace Client
 
             pk.SetData(wh, cRain, cSnow, speedIn, speedOut, dir, skyIn, skyOut, dateSch, startDt, endDt);
             cl.SendPacket(pk);
-
+            schPk = pk;
         }
 
         private byte ParseByte(string text)
@@ -82,5 +90,40 @@ namespace Client
                     return 2;
             }
         }
+
+        private void SchRadarButtonClick(object sender, EventArgs e)
+        {
+            if (schPk == null) return;
+
+            Button btn = (Button)sender;
+            int idx = 0;
+
+            for (int i = 0; i < schBtns.Length; i++)
+            {
+                if (schBtns[i] == btn)
+                {
+                    idx = i;
+                    schBtns[i].Enabled = false;
+                }
+                else
+                {
+                    schBtns[i].Enabled = true;
+                }
+            }
+            
+            byte[] dt = schPk.GetRadarResult(idx);
+            value1DtLb.Text = dt[0].ToString();
+            value2DtLb.Text = dt[1].ToString();
+            value3DtLb.Text = dt[2].ToString();
+            value4DtLb.Text = dt[3].ToString();
+            value5DtLb.Text = dt[4].ToString();
+            value6DtLb.Text = dt[5].ToString();
+            value7DtLb.Text = dt[6].ToString();
+            value8DtLb.Text = dt[7].ToString();
+            value9DtLb.Text = dt[8].ToString();
+
+            
+        }
+
     }
 }
