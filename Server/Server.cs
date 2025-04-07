@@ -20,7 +20,7 @@ namespace Server
             Console.WriteLine("서버가 시작되었습니다.");
         }
 
-        public int getPort()
+        public int GetPort()
         {
             return port;
         }
@@ -36,6 +36,7 @@ namespace Server
 
                 Thread t = new Thread(HandleClient);
                 t.Start(cl);
+                joinCallback(cl);
             }
         }
 

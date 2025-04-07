@@ -41,7 +41,7 @@ namespace Server
 
         private void ShowServerInfo()
         {
-            svIpLabel.Text = "서버 주소 : " + MyTool.GetLocalIPv4() + " , 포트 : " + sv.getPort();
+            svIpLabel.Text = "서버 주소 : " + MyTool.GetLocalIPv4() + " , 포트 : " + sv.GetPort();
         }
 
         private void ClientDisconnectHandler(Client cl)
