@@ -10,7 +10,8 @@ using System.Text;
 public enum PacketID
 {
     HELLO = 0,
-    SEARCHAVG = 1
+    SEARCHAVG = 1,
+    PICTUREREQ = 2
 }
 
 namespace Server
@@ -86,13 +87,19 @@ namespace Server
                             // 응답 데이터 전송
                
                             stream.Write(searchResult, 0, searchResult.Length);
+                        } else if (pid == (byte)PacketID.PICTUREREQ)
+                        {
+                            byte[] imageBytes = File.ReadAllBytes("C:\\4k.jpg");
+                            byte[] responseHeader = NewHeader((byte)PacketID.PICTUREREQ, imageBytes.Length);
+                            stream.Write(responseHeader, 0, responseHeader.Length);
+                            stream.Write(imageBytes, 0, imageBytes.Length);
                         }
                     }
                     catch (Exception e) // 개별 패킷 처리 중 예외
                     {
                         Console.WriteLine("처리되지 않은 예외 : " + e.StackTrace);
-                        
-                        
+                       
+
                     }
                 }
             }

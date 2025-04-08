@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -20,6 +21,7 @@ namespace Client
         {
             this.cl = cl;
             InitializeComponent();
+            dateTimePicker1.CustomFormat = "yyyy-MM-dd HH:mm:ss";
             Resize += (s, e) =>
             {
                 // 이 form 사이즈가 변경될 때
@@ -125,5 +127,13 @@ namespace Client
             
         }
 
+        private void picBtnZoneA2_Click(object sender, EventArgs e)
+        {
+            PictureReqPacket pk = new PictureReqPacket();
+            cl.SendPacket(pk);
+
+            MemoryStream stream = pk.GetStream();
+            pictureBox.Image = Image.FromStream(stream);
+        }
     }
 }

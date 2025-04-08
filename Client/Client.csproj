@@ -59,6 +59,7 @@
     </Compile>
     <Compile Include="network\packet\HelloPacket.cs" />
     <Compile Include="network\packet\Packet.cs" />
+    <Compile Include="network\packet\PictureReqPacket.cs" />
     <Compile Include="network\packet\SearchPacket.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

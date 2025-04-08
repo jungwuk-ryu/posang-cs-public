@@ -123,14 +123,8 @@ namespace Client
             this.value7DtLb = new System.Windows.Forms.Label();
             this.centerflowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.picTimetableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.label38 = new System.Windows.Forms.Label();
-            this.label37 = new System.Windows.Forms.Label();
-            this.label36 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDown3 = new System.Windows.Forms.NumericUpDown();
             this.picBtnTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             this.picBtnZoneA1 = new System.Windows.Forms.Button();
             this.picBtnZoneC2 = new System.Windows.Forms.Button();
@@ -138,7 +132,7 @@ namespace Client
             this.picBtnZoneB2 = new System.Windows.Forms.Button();
             this.picBtnZoneB1 = new System.Windows.Forms.Button();
             this.picBtnZoneA2 = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel31 = new System.Windows.Forms.TableLayoutPanel();
             this.timeLabel = new System.Windows.Forms.Label();
             this.fileNameLabel = new System.Windows.Forms.Label();
@@ -180,11 +174,8 @@ namespace Client
             this.tableLayoutPanel30.SuspendLayout();
             this.centerflowLayoutPanel.SuspendLayout();
             this.picTimetableLayoutPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown3)).BeginInit();
             this.picBtnTableLayoutPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.tableLayoutPanel31.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -1480,7 +1471,7 @@ namespace Client
             this.centerflowLayoutPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.centerflowLayoutPanel.Controls.Add(this.picTimetableLayoutPanel);
             this.centerflowLayoutPanel.Controls.Add(this.picBtnTableLayoutPanel);
-            this.centerflowLayoutPanel.Controls.Add(this.pictureBox1);
+            this.centerflowLayoutPanel.Controls.Add(this.pictureBox);
             this.centerflowLayoutPanel.Controls.Add(this.tableLayoutPanel31);
             this.centerflowLayoutPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.centerflowLayoutPanel.Location = new System.Drawing.Point(255, 3);
@@ -1497,14 +1488,8 @@ namespace Client
             this.picTimetableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
             this.picTimetableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
             this.picTimetableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.picTimetableLayoutPanel.Controls.Add(this.label38, 3, 0);
-            this.picTimetableLayoutPanel.Controls.Add(this.label37, 2, 0);
-            this.picTimetableLayoutPanel.Controls.Add(this.label36, 1, 0);
             this.picTimetableLayoutPanel.Controls.Add(this.label35, 0, 0);
             this.picTimetableLayoutPanel.Controls.Add(this.dateTimePicker1, 0, 1);
-            this.picTimetableLayoutPanel.Controls.Add(this.numericUpDown1, 1, 1);
-            this.picTimetableLayoutPanel.Controls.Add(this.numericUpDown2, 2, 1);
-            this.picTimetableLayoutPanel.Controls.Add(this.numericUpDown3, 3, 1);
             this.picTimetableLayoutPanel.Location = new System.Drawing.Point(6, 6);
             this.picTimetableLayoutPanel.Name = "picTimetableLayoutPanel";
             this.picTimetableLayoutPanel.RowCount = 2;
@@ -1513,39 +1498,6 @@ namespace Client
             this.picTimetableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.picTimetableLayoutPanel.Size = new System.Drawing.Size(508, 58);
             this.picTimetableLayoutPanel.TabIndex = 7;
-            // 
-            // label38
-            // 
-            this.label38.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label38.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Bold);
-            this.label38.Location = new System.Drawing.Point(412, 0);
-            this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(93, 29);
-            this.label38.TabIndex = 13;
-            this.label38.Text = "초";
-            this.label38.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label37
-            // 
-            this.label37.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label37.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Bold);
-            this.label37.Location = new System.Drawing.Point(316, 0);
-            this.label37.Name = "label37";
-            this.label37.Size = new System.Drawing.Size(90, 29);
-            this.label37.TabIndex = 12;
-            this.label37.Text = "분";
-            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label36
-            // 
-            this.label36.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label36.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Bold);
-            this.label36.Location = new System.Drawing.Point(220, 0);
-            this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(90, 29);
-            this.label36.TabIndex = 11;
-            this.label36.Text = "시";
-            this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label35
             // 
@@ -1561,39 +1513,14 @@ namespace Client
             // dateTimePicker1
             // 
             this.dateTimePicker1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePicker1.Location = new System.Drawing.Point(3, 32);
             this.dateTimePicker1.MaxDate = new System.DateTime(2099, 12, 31, 0, 0, 0, 0);
             this.dateTimePicker1.MinDate = new System.DateTime(2000, 1, 1, 0, 0, 0, 0);
             this.dateTimePicker1.Name = "dateTimePicker1";
+            this.dateTimePicker1.ShowUpDown = true;
             this.dateTimePicker1.Size = new System.Drawing.Size(211, 21);
             this.dateTimePicker1.TabIndex = 6;
-            // 
-            // numericUpDown1
-            // 
-            this.numericUpDown1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.numericUpDown1.Location = new System.Drawing.Point(220, 32);
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(90, 21);
-            this.numericUpDown1.TabIndex = 7;
-            this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // numericUpDown2
-            // 
-            this.numericUpDown2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.numericUpDown2.Location = new System.Drawing.Point(316, 32);
-            this.numericUpDown2.Name = "numericUpDown2";
-            this.numericUpDown2.Size = new System.Drawing.Size(90, 21);
-            this.numericUpDown2.TabIndex = 9;
-            this.numericUpDown2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // numericUpDown3
-            // 
-            this.numericUpDown3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.numericUpDown3.Location = new System.Drawing.Point(412, 32);
-            this.numericUpDown3.Name = "numericUpDown3";
-            this.numericUpDown3.Size = new System.Drawing.Size(93, 21);
-            this.numericUpDown3.TabIndex = 9;
-            this.numericUpDown3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // picBtnTableLayoutPanel
             // 
@@ -1680,16 +1607,17 @@ namespace Client
             this.picBtnZoneA2.TabIndex = 1;
             this.picBtnZoneA2.Text = "[REDACTED]";
             this.picBtnZoneA2.UseVisualStyleBackColor = true;
+            this.picBtnZoneA2.Click += new System.EventHandler(this.picBtnZoneA2_Click);
             // 
-            // pictureBox1
+            // pictureBox
             // 
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Location = new System.Drawing.Point(6, 134);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(1623, 774);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 8;
-            this.pictureBox1.TabStop = false;
+            this.pictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox.Location = new System.Drawing.Point(6, 134);
+            this.pictureBox.Name = "pictureBox";
+            this.pictureBox.Size = new System.Drawing.Size(1623, 774);
+            this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox.TabIndex = 8;
+            this.pictureBox.TabStop = false;
             // 
             // tableLayoutPanel31
             // 
@@ -1793,11 +1721,8 @@ namespace Client
             this.centerflowLayoutPanel.ResumeLayout(false);
             this.centerflowLayoutPanel.PerformLayout();
             this.picTimetableLayoutPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown3)).EndInit();
             this.picBtnTableLayoutPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).EndInit();
             this.tableLayoutPanel31.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -1899,15 +1824,9 @@ namespace Client
         private System.Windows.Forms.Label value8DtLb;
         private System.Windows.Forms.Label value7DtLb;
         private System.Windows.Forms.TableLayoutPanel picTimetableLayoutPanel;
-        private System.Windows.Forms.Label label38;
-        private System.Windows.Forms.Label label37;
-        private System.Windows.Forms.Label label36;
         private System.Windows.Forms.Label label35;
         private System.Windows.Forms.DateTimePicker dateTimePicker1;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
-        private System.Windows.Forms.NumericUpDown numericUpDown2;
-        private System.Windows.Forms.NumericUpDown numericUpDown3;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel31;
         private System.Windows.Forms.Label timeLabel;
         private System.Windows.Forms.Label fileNameLabel;
