@@ -200,7 +200,7 @@ namespace Client
             } 
             MemoryStream stream = pk.GetStream();
             pictureBox.Image = Image.FromStream(stream);
-            fileNameLabel.Text = dt.ToString("MM월 dd일 HH시mm분ss초");
+            fileNameLabel.Text = dt.ToString("yyyy년 MM월 dd일 HH시mm분ss초");
             return true;
         }
     }

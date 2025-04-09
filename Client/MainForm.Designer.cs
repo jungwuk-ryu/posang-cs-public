@@ -134,7 +134,6 @@ namespace Client
             this.picBtnZoneA2 = new System.Windows.Forms.Button();
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel31 = new System.Windows.Forms.TableLayoutPanel();
-            this.timeLabel = new System.Windows.Forms.Label();
             this.fileNameLabel = new System.Windows.Forms.Label();
             this.mainFlowLayoutPanel.SuspendLayout();
             this.leftLayoutPanel.SuspendLayout();
@@ -1624,7 +1623,6 @@ namespace Client
             this.tableLayoutPanel31.ColumnCount = 2;
             this.tableLayoutPanel31.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel31.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel31.Controls.Add(this.timeLabel, 0, 0);
             this.tableLayoutPanel31.Controls.Add(this.fileNameLabel, 0, 0);
             this.tableLayoutPanel31.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.tableLayoutPanel31.Location = new System.Drawing.Point(6, 914);
@@ -1633,15 +1631,6 @@ namespace Client
             this.tableLayoutPanel31.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel31.Size = new System.Drawing.Size(1623, 29);
             this.tableLayoutPanel31.TabIndex = 9;
-            // 
-            // timeLabel
-            // 
-            this.timeLabel.Location = new System.Drawing.Point(814, 0);
-            this.timeLabel.Name = "timeLabel";
-            this.timeLabel.Size = new System.Drawing.Size(806, 29);
-            this.timeLabel.TabIndex = 2;
-            this.timeLabel.Text = "2025년 03월 16일 05시 58분 21초";
-            this.timeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // fileNameLabel
             // 
@@ -1828,7 +1817,6 @@ namespace Client
         private System.Windows.Forms.DateTimePicker picDateTimePicker;
         private System.Windows.Forms.PictureBox pictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel31;
-        private System.Windows.Forms.Label timeLabel;
         private System.Windows.Forms.Label fileNameLabel;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
         private System.Windows.Forms.Label label7;
