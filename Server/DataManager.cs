@@ -367,5 +367,10 @@ namespace Client
             }
         }
 
+        public int GetLastWeatherData()
+        {
+            int lstIdx = GetLastIndex(weatherData) - WEATHER_DATA_SIZE;
+            return lstIdx < 4 ? 4 : lstIdx;
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Client;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -123,6 +124,17 @@ namespace Server
             {
                 Console.WriteLine("강제로 연결 끊음");
             }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void searchButton_Click(object sender, EventArgs e)
+        {
+            DataManager dm = DataManager.GetInstance();
+            dm.AddWeatherData();
         }
     }
 }

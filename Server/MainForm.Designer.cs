@@ -410,6 +410,7 @@ namespace Server
             this.button2.TabIndex = 8;
             this.button2.Text = "데이터 추가";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // weatherCondFlowLayoutPanel
             // 
@@ -949,6 +950,7 @@ namespace Server
             this.searchButton.TabIndex = 8;
             this.searchButton.Text = "데이터 추가";
             this.searchButton.UseVisualStyleBackColor = true;
+            this.searchButton.Click += new System.EventHandler(this.searchButton_Click);
             // 
             // MainForm
             // 
