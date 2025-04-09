@@ -124,7 +124,7 @@ namespace Client
             this.centerflowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.picTimetableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             this.label35 = new System.Windows.Forms.Label();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+            this.picDateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.picBtnTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             this.picBtnZoneA1 = new System.Windows.Forms.Button();
             this.picBtnZoneC2 = new System.Windows.Forms.Button();
@@ -1489,7 +1489,7 @@ namespace Client
             this.picTimetableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
             this.picTimetableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
             this.picTimetableLayoutPanel.Controls.Add(this.label35, 0, 0);
-            this.picTimetableLayoutPanel.Controls.Add(this.dateTimePicker1, 0, 1);
+            this.picTimetableLayoutPanel.Controls.Add(this.picDateTimePicker, 0, 1);
             this.picTimetableLayoutPanel.Location = new System.Drawing.Point(6, 6);
             this.picTimetableLayoutPanel.Name = "picTimetableLayoutPanel";
             this.picTimetableLayoutPanel.RowCount = 2;
@@ -1507,20 +1507,20 @@ namespace Client
             this.label35.Name = "label35";
             this.label35.Size = new System.Drawing.Size(211, 29);
             this.label35.TabIndex = 10;
-            this.label35.Text = "시작 날짜";
+            this.label35.Text = "영상 날짜";
             this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // dateTimePicker1
+            // picDateTimePicker
             // 
-            this.dateTimePicker1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePicker1.Location = new System.Drawing.Point(3, 32);
-            this.dateTimePicker1.MaxDate = new System.DateTime(2099, 12, 31, 0, 0, 0, 0);
-            this.dateTimePicker1.MinDate = new System.DateTime(2000, 1, 1, 0, 0, 0, 0);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.ShowUpDown = true;
-            this.dateTimePicker1.Size = new System.Drawing.Size(211, 21);
-            this.dateTimePicker1.TabIndex = 6;
+            this.picDateTimePicker.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.picDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.picDateTimePicker.Location = new System.Drawing.Point(3, 32);
+            this.picDateTimePicker.MaxDate = new System.DateTime(2099, 12, 31, 0, 0, 0, 0);
+            this.picDateTimePicker.MinDate = new System.DateTime(2000, 1, 1, 0, 0, 0, 0);
+            this.picDateTimePicker.Name = "picDateTimePicker";
+            this.picDateTimePicker.ShowUpDown = true;
+            this.picDateTimePicker.Size = new System.Drawing.Size(211, 21);
+            this.picDateTimePicker.TabIndex = 6;
             // 
             // picBtnTableLayoutPanel
             // 
@@ -1825,7 +1825,7 @@ namespace Client
         private System.Windows.Forms.Label value7DtLb;
         private System.Windows.Forms.TableLayoutPanel picTimetableLayoutPanel;
         private System.Windows.Forms.Label label35;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private System.Windows.Forms.DateTimePicker picDateTimePicker;
         private System.Windows.Forms.PictureBox pictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel31;
         private System.Windows.Forms.Label timeLabel;

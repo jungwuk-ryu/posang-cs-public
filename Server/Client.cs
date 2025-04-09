@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -89,10 +90,32 @@ namespace Server
                             stream.Write(searchResult, 0, searchResult.Length);
                         } else if (pid == (byte)PacketID.PICTUREREQ)
                         {
-                            byte[] imageBytes = File.ReadAllBytes("C:\\4k.jpg");
-                            byte[] responseHeader = NewHeader((byte)PacketID.PICTUREREQ, imageBytes.Length);
-                            stream.Write(responseHeader, 0, responseHeader.Length);
-                            stream.Write(imageBytes, 0, imageBytes.Length);
+                            byte[] reqData = new byte[dtLen];
+                            int totalRead = 0;
+                            while (totalRead < dtLen)
+                            {
+                                int bytesRead = stream.Read(reqData, totalRead, dtLen - totalRead);
+                                if (bytesRead == 0)
+                                    break;
+                                totalRead += bytesRead;
+                            }
+                            DateTime dt = DateTime.FromBinary(BitConverter.ToInt64(reqData, 0));
+                            string baseDir= @"C:\imgs\";
+                            string ptn = dt.ToString("yyyyMMdd_HHmm");
+                            string[] files = Directory.GetFiles(baseDir).Where(file => Path.GetFileName(file).Contains(ptn)).ToArray();
+                            if (files.Length == 0)
+                            {
+                                byte[] responseHeader = NewHeader((byte)PacketID.PICTUREREQ, 0);
+                                stream.Write(responseHeader, 0, responseHeader.Length);
+                            }
+                            else
+                            {
+                                Console.WriteLine("로드 : " + files[0]);
+                                byte[] imageBytes = File.ReadAllBytes(files[0]);
+                                byte[] responseHeader = NewHeader((byte)PacketID.PICTUREREQ, imageBytes.Length);
+                                stream.Write(responseHeader, 0, responseHeader.Length);
+                                stream.Write(imageBytes, 0, imageBytes.Length);
+                            }
                         }
                     }
                     catch (Exception e) // 개별 패킷 처리 중 예외

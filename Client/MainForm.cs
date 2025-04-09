@@ -17,23 +17,78 @@ namespace Client
         private Client cl;
         private Button[] schBtns = new Button[6];
 
+        bool isRightPressed = false;
+        bool isLeftPressed = false;
+
+        Timer keyHoldTimer = new Timer();
+
         public MainForm(Client cl)
         {
             this.cl = cl;
             InitializeComponent();
-            dateTimePicker1.CustomFormat = "yyyy-MM-dd HH:mm:ss";
+
+            picDateTimePicker.CustomFormat = "yyyy-MM-dd HH:mm:ss";
+            pictureBox.Click += (s, e) => pictureBox.Focus();
+            
             Resize += (s, e) =>
             {
                 // 이 form 사이즈가 변경될 때
                 Console.WriteLine("width : " + ClientSize.Width + ", height : " + ClientSize.Height);
                 centerflowLayoutPanel.Height = ClientSize.Height - 20;
             };
+            
             schBtns[0] = schZoneA1Btn;
             schBtns[1] = schZoneA2Btn;
             schBtns[2] = schZoneB1Btn;
             schBtns[3] = schZoneB2Btn;
             schBtns[4] = schZoneC1Btn;
             schBtns[5] = schZoneC2Btn;
+
+            this.KeyPreview = true; 
+            this.KeyDown += KeyDownListener;
+            this.KeyUp += KeyUpListener;
+
+            keyHoldTimer.Interval = 50; 
+            keyHoldTimer.Tick += KeyHoldTimer_Tick;
+            keyHoldTimer.Start();
+        }
+
+        private void KeyDownListener(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Right)
+                isRightPressed = true;
+            else if (e.KeyCode == Keys.Left)
+                isLeftPressed = true;
+        }
+
+        private void KeyUpListener(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Right)
+                isRightPressed = false;
+            else if (e.KeyCode == Keys.Left)
+                isLeftPressed = false;
+        }
+
+        private void KeyHoldTimer_Tick(object sender, EventArgs e)
+        {
+            if (!pictureBox.Focused) return;
+
+            DateTime dt = picDateTimePicker.Value; ;
+
+            if (isRightPressed)
+            {
+                dt = dt.AddMinutes(1);
+            }
+            else if (isLeftPressed)
+            {
+                dt = dt.AddMinutes(-1);
+            }
+            else
+            {
+                return;
+            }
+
+            if (ShowPicture(1, dt)) picDateTimePicker.Value = dt;
         }
 
         private void SearchButton_Click(object sender, EventArgs e)
@@ -129,11 +184,24 @@ namespace Client
 
         private void picBtnZoneA2_Click(object sender, EventArgs e)
         {
-            PictureReqPacket pk = new PictureReqPacket();
+            ShowPicture(1, picDateTimePicker.Value);
+        }
+
+        private bool ShowPicture(int rader, DateTime dt)
+        {
+            
+            PictureReqPacket pk = new PictureReqPacket(dt);
             cl.SendPacket(pk);
 
+            if (!pk.hasImage)
+            {
+                fileNameLabel.Text = "스크린샷 없음";
+                return false;
+            } 
             MemoryStream stream = pk.GetStream();
             pictureBox.Image = Image.FromStream(stream);
+            fileNameLabel.Text = dt.ToString("MM월 dd일 HH시mm분ss초");
+            return true;
         }
     }
 }
