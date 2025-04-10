@@ -33,9 +33,8 @@ namespace Server
                 TcpClient tcl = tr.AcceptTcpClient();
                 Client cl = new Client(tcl);
 
-
-                Thread t = new Thread(HandleClient);
-                t.Start(cl);
+                // 스레드 풀을 사용하여 클라이언트를 처리
+                ThreadPool.QueueUserWorkItem(HandleClient, cl);
                 joinCallback(cl);
             }
         }
