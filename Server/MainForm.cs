@@ -134,7 +134,24 @@ namespace Server
         private void searchButton_Click(object sender, EventArgs e)
         {
             DataManager dm = DataManager.GetInstance();
-            dm.AddWeatherData();
+            int date = int.Parse(startDateTp.Value.ToString("yyMMdd"));
+            int time = 0;
+            byte wh = Byte.Parse(waveHeightTb.Text.Trim());
+            byte rain = (byte)(rainCB.Checked ? 1 : 0);
+            byte snow = (byte)(snowCB.Checked ? 1 : 0);
+            byte wdIn = Byte.Parse(speedInTb.Text.Trim());
+            byte wdOut = Byte.Parse(speedOutTb.Text.Trim());
+            string direction = windDirectionLabel.Text.Trim();
+            byte skyIn = Byte.Parse(skyInTb.Text.Trim());
+            byte skyOut = Byte.Parse(skyOutTb.Text.Trim());
+
+            dm.AddWeatherData(date, time, wh, rain, snow, wdIn, wdOut, direction, skyIn, skyOut);
+        }
+
+        private void bulkButton_Click(object sender, EventArgs e)
+        {
+            MonthlyDataForm form = new MonthlyDataForm();
+            form.Show();
         }
     }
 }

@@ -11,8 +11,7 @@ namespace Client
         private static readonly int RADAR_NAME_LENGTH = 20;
         private static readonly int DATA_START_INDEX = 4;
         private static readonly int RADAR_DATA_SIZE = 14;
-        // 날씨 데이터 구조 변경: 날짜(4) + 시간(4) 추가 → 기존 26바이트에서 4바이트 증가하여 총 30바이트
-        private static readonly int WEATHER_DATA_SIZE = 30;
+        private static readonly int WEATHER_DATA_SIZE = 26;
         private static DataManager instance = null;
         private byte[] weatherData;
         private byte[][] radarData;
@@ -67,6 +66,73 @@ namespace Client
                     list.Add(new Tuple<int, int>(i, j));
                 }
             }
+        }
+
+        // 날씨 데이터 레코드를 표현하는 내부 클래스
+        public class WeatherRecord
+        {
+            public int Index { get; set; }      // weatherData 배열 상의 시작 오프셋
+            public int Date { get; set; }       // YYYYMMDD 형식 정수
+            public int Time { get; set; }       // HHmm 형식 정수 (예: 930, 1230)
+            public byte WaveHeight { get; set; }
+            public byte Rain { get; set; }
+            public byte Snow { get; set; }
+            public byte WindSpeedIn { get; set; }
+            public byte WindSpeedOut { get; set; }
+            public string Direction { get; set; }
+            public byte SkyIn { get; set; }
+            public byte SkyOut { get; set; }
+        }
+
+        /// <summary>
+        /// 지정된 연도와 월에 해당하는 날씨 레코드를 반환합니다.
+        /// </summary>
+        public List<WeatherRecord> GetWeatherRecordsByMonth(int year, int month)
+        {
+            List<WeatherRecord> records = new List<WeatherRecord>();
+            int lastIndex = GetLastIndex(weatherData);
+            Console.WriteLine("i = , " + DATA_START_INDEX + ",, lIdx " + lastIndex);
+            for (int i = DATA_START_INDEX; i < lastIndex; i += WEATHER_DATA_SIZE)
+            {
+                // 레코드의 유효비트가 1이어야 함
+                Console.WriteLine("??");
+
+                if (weatherData[i] != 1)
+                    continue;
+
+                int date = BitConverter.ToInt32(weatherData, i + 1);
+                int recordYear = date / 10000;
+                int recordMonth = (date / 100) % 100;
+                Console.WriteLine("y : " + recordYear + " , m : " + recordMonth + " :: 기준y" + year + " :: 기준m" + month);
+                if (recordYear == year && recordMonth == month)
+                {
+                    WeatherRecord rec = new WeatherRecord();
+                    rec.Index = i;
+                    rec.Date = date;
+                    rec.Time = BitConverter.ToInt32(weatherData, i + 5);
+                    rec.WaveHeight = weatherData[i + 9];
+                    rec.Rain = weatherData[i + 10];
+                    rec.Snow = weatherData[i + 11];
+                    rec.WindSpeedIn = weatherData[i + 12];
+                    rec.WindSpeedOut = weatherData[i + 13];
+                    rec.Direction = Encoding.UTF8.GetString(weatherData, i + 14, 10).Trim();
+                    rec.SkyIn = weatherData[i + 24];
+                    rec.SkyOut = weatherData[i + 25];
+                    records.Add(rec);
+                }
+            }
+            return records;
+        }
+
+        /// <summary>
+        /// 지정된 시작 오프셋(recordIndex)에 해당하는 날씨 레코드를 삭제(유효비트를 0으로 변경)합니다.
+        /// </summary>
+        public bool RemoveWeatherRecord(int recordIndex)
+        {
+            if (recordIndex < DATA_START_INDEX || recordIndex >= weatherData.Length)
+                return false;
+            weatherData[recordIndex] = 0; // 유효비트를 0으로 설정하여 삭제 표시
+            return true;
         }
 
         public bool AddRadar(string name)
@@ -278,7 +344,7 @@ namespace Client
             return result.ToArray();
         }
 
-        public void AddWeatherData(int date, int timeValue, byte waveHeight, byte rain, byte snow, sbyte temperature, byte cloudAmount, byte cloudHeight, byte windSpeedIn, byte windSpeedOut, string direction, byte skyIn, byte skyOut)
+        public void AddWeatherData(int date, int timeValue, byte waveHeight, byte rain, byte snow, byte windSpeedIn, byte windSpeedOut, string direction, byte skyIn, byte skyOut)
         {
             byte[] data = new byte[WEATHER_DATA_SIZE];
             data[0] = 1; // 유효비트
@@ -294,32 +360,24 @@ namespace Client
             data[10] = rain;
             // [11]: 눈
             data[11] = snow;
-            // [12]: 기온
-            data[12] = (byte)temperature;
-            // [13]: 운량
-            data[13] = cloudAmount;
-            // [14]: 운고
-            data[14] = cloudHeight;
-            // [15]: 풍속내
-            data[15] = windSpeedIn;
-            // [16]: 풍속외
-            data[16] = windSpeedOut;
+            // [12]: 풍속내
+            data[12] = windSpeedIn;
+            // [13]: 풍속외
+            data[13] = windSpeedOut;
 
-            // [17-26]: 풍향 (10바이트)
+            // [14-23]: 풍향 (10바이트)
             byte[] dirBytes = Encoding.UTF8.GetBytes(direction);
             int len = Math.Min(dirBytes.Length, 10);
-            Array.Copy(dirBytes, 0, data, 17, len);
-            for (int i = 17 + len; i < 27; i++)
+            Array.Copy(dirBytes, 0, data, 14, len);
+            for (int i = 14 + len; i < 24; i++)
             {
                 data[i] = 32; // 공백으로 채움
             }
 
-            // [27]: 예약 (0)
-            data[27] = 0;
-            // [28]: [REDACTED]
-            data[28] = skyIn;
-            // [29]: [REDACTED]
-            data[29] = skyOut;
+            // [24]: [REDACTED]
+            data[24] = skyIn;
+            // [25]: [REDACTED]
+            data[25] = skyOut;
 
             int lastIdx = GetLastIndex(weatherData);
             data.CopyTo(weatherData, lastIdx);

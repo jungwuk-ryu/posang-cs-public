@@ -57,9 +57,6 @@ namespace Server
                 byte waveHeight = (byte)(10 + i);      // 파고: i에 따라 증가
                 byte rain = (byte)(i % 2);               // 비: 0과 1이 번갈아가며
                 byte snow = 0;                         // 눈: 없음
-                sbyte temperature = (sbyte)(20 + i);     // 기온: i에 따라 증가
-                byte cloudAmount = 50;                 // 운량
-                byte cloudHeight = 60;                 // 운고
                 byte windSpeedIn = 5;                  // 풍속내
                 byte windSpeedOut = 7;                 // 풍속외
                 string direction = "N";                // 풍향: "N" (필요시 "NE", "CALM" 등으로 변경 가능)
@@ -67,7 +64,7 @@ namespace Server
                 byte skyOut = 40;                      // [REDACTED]
 
                 // 날씨 데이터 추가
-                dm.AddWeatherData(date, timeValue, waveHeight, rain, snow, temperature, cloudAmount, cloudHeight, windSpeedIn, windSpeedOut, direction, skyIn, skyOut);
+                dm.AddWeatherData(date, timeValue, waveHeight, rain, snow, windSpeedIn, windSpeedOut, direction, skyIn, skyOut);
 
                 // 이 샘플 날씨 데이터의 ID는 (추가 순서대로) i라고 가정
                 int weatherRecordId = i;
