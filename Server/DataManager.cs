@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
-using System.Threading;
-using System.Windows.Forms;
 
 namespace Client
 {
@@ -64,7 +61,7 @@ namespace Client
             for (int i = DATA_START_INDEX; i < lastIdx; i += RADAR_NAME_LENGTH)
             {
                 string name = Encoding.UTF8.GetString(radars, i, RADAR_NAME_LENGTH);
-                radarNames.Add(name);
+                radarNames.Add(name.Trim('\0').Trim());
                 radarData[radarIdx++] = GetFileData("./" + name + ".rdt");
             }
 

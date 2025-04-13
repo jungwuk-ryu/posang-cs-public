@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using Client;  // DataManager가 포함된 네임스페이스
 
 namespace Client
 {

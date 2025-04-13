@@ -1,9 +1,7 @@
 ﻿using Client.network.packet;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Sockets;
-using System.Text;
+using System.Windows.Forms;
 
 namespace Client
 {
@@ -47,30 +45,17 @@ namespace Client
 
         public void SendPacket(Packet pk)
         {
+            if (!cl.Connected)
+            {
+                MessageBox.Show("서버와 연결이 끊겼습니다.");
+                return;
+            }
             pk.Request(stream);
-        }
-
-        public byte[] NewHeader(byte pid, int dtLen)
-        {
-            byte[] header = new byte[5];
-            header[0] = pid;
-            BitConverter.GetBytes(dtLen).CopyTo(header, 1);
-
-            return header;
         }
 
         public void CloseConnection()
         {
             if (cl != null) cl.Close();
-        }
-
-        public void ListenServer()
-        {
-            byte[] buff = new byte[120];
-            while (true)
-            {
-                stream.Read(buff, 0, 110);
-            }
         }
     }
 }
