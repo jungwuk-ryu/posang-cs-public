@@ -126,27 +126,61 @@ namespace Server
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void RadarDataAddButton(object sender, EventArgs e)
         {
+            try
+            {
+                DataManager dm = DataManager.GetInstance();
 
+                int radarIndex = radarCb.SelectedIndex;
+
+                if (radarIndex == -1)
+                {
+                    MessageBox.Show("레이더를 선택하지 않았습니다.");
+                    return;
+                }
+
+                int lastWeatherDataIndex = dm.GetLastWeatherDataIndex();
+
+                // 각 텍스트박스의 값을 안전하게 파싱
+                byte value1 = Byte.Parse(value1Tb.Text.Trim());
+                byte value2 = Byte.Parse(value2Tb.Text.Trim());
+                byte value3 = Byte.Parse(value3Tb.Text.Trim());
+                byte value4 = Byte.Parse(value4Tb.Text.Trim());
+                byte value5 = Byte.Parse(value5Tb.Text.Trim());
+                byte value6 = Byte.Parse(value6Tb.Text.Trim());
+                byte value7 = Byte.Parse(value7Tb.Text.Trim());
+                byte value8 = Byte.Parse(value8Tb.Text.Trim());
+                byte value9 = Byte.Parse(value9Tb.Text.Trim());
+
+                // 데이터 추가 시도
+                dm.AddRadarData(radarIndex, lastWeatherDataIndex, value1, value2, value3, value4, value5, value6, value7, value8, value9);
+
+                // 성공 메시지
+                MessageBox.Show("레이더 데이터가 성공적으로 추가되었습니다.", "성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // 입력 필드 초기화
+                value1Tb.Clear();
+                value2Tb.Clear();
+                value3Tb.Clear();
+                value4Tb.Clear();
+                value5Tb.Clear();
+                value6Tb.Clear();
+                value7Tb.Clear();
+                value8Tb.Clear();
+                value9Tb.Clear();
+                radarCb.SelectedIndex = -1;
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("모든 입력란에 유효한 숫자를 입력해 주세요.", "입력 오류", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"데이터 추가 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void searchButton_Click(object sender, EventArgs e)
-        {
-            DataManager dm = DataManager.GetInstance();
-            int date = int.Parse(startDateTp.Value.ToString("yyMMdd"));
-            int time = 0;
-            byte wh = Byte.Parse(waveHeightTb.Text.Trim());
-            byte rain = (byte)(rainCB.Checked ? 1 : 0);
-            byte snow = (byte)(snowCB.Checked ? 1 : 0);
-            byte wdIn = Byte.Parse(speedInTb.Text.Trim());
-            byte wdOut = Byte.Parse(speedOutTb.Text.Trim());
-            string direction = windDirectionLabel.Text.Trim();
-            byte skyIn = Byte.Parse(skyInTb.Text.Trim());
-            byte skyOut = Byte.Parse(skyOutTb.Text.Trim());
-
-            dm.AddWeatherData(date, time, wh, rain, snow, wdIn, wdOut, direction, skyIn, skyOut);
-        }
 
         private void bulkButton_Click(object sender, EventArgs e)
         {

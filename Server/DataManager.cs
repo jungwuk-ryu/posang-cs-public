@@ -425,7 +425,7 @@ namespace Client
             }
         }
 
-        public int GetLastWeatherData()
+        public int GetLastWeatherDataIndex()
         {
             int lstIdx = GetLastIndex(weatherData) - WEATHER_DATA_SIZE;
             return lstIdx < 4 ? 4 : lstIdx;

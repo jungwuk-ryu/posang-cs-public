@@ -35,7 +35,6 @@ namespace Server
         {
             serverStartBtn.Enabled = false;
             DataManager dm = DataManager.GetInstance();
-            dm.LoadData();
             dm.AddRadar("[REDACTED]");
             dm.AddRadar("[REDACTED]");
             dm.AddRadar("[REDACTED]");
