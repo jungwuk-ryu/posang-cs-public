@@ -112,8 +112,8 @@ namespace Server
 
         private void DisconnectBtnClick(object obj)
         {
-            Tuple<TcpClient, TableLayoutPanel> tp = (Tuple<TcpClient, TableLayoutPanel>)obj;
-            if (sv.DisconnectCli(tp.Item1))
+            Tuple<Client, TableLayoutPanel> tp = (Tuple<Client, TableLayoutPanel>)obj;
+            if (tp.Item1.Disconnect())
             {
                 Console.WriteLine("강제로 연결 끊음");
             }

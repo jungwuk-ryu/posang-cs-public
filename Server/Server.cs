@@ -52,12 +52,6 @@ namespace Server
             }
         }
 
-        public bool DisconnectCli(TcpClient cli)
-        {
-            cli.Close();
-            return !cli.Connected;
-        }
-
         public void CloseServer()
         {
             tr.Stop();

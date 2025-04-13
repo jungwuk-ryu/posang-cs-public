@@ -155,5 +155,11 @@ namespace Server
         {
             return tcl.Connected;
         }
+
+        public bool Disconnect()
+        {
+            tcl.Close();
+            return !tcl.Connected;
+        }
     }
 }
