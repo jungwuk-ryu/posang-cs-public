@@ -232,7 +232,7 @@ namespace Client
             return res.ToArray();
         }
 
-        public void AddWeatherData(int date, int timeVal, byte waveHeight, byte rain, byte snow, byte windIn, byte windOut, string direction, byte skyIn, byte skyOut)
+        public int AddWeatherData(int date, int timeVal, byte waveHeight, byte rain, byte snow, byte windIn, byte windOut, string direction, byte skyIn, byte skyOut)
         {
             byte[] data = new byte[WEATHER_DATA_SIZE];
             data[0] = 1;
@@ -242,7 +242,10 @@ namespace Client
             data[12] = windIn; data[13] = windOut;
             Array.Copy(GetPaddedString(direction, 10), 0, data, 14, 10);
             data[24] = skyIn; data[25] = skyOut;
-            AppendData(weatherData, data, WEATHER_DATA_SIZE);
+
+            int weatherId = AppendData(weatherData, data, WEATHER_DATA_SIZE);  // 데이터를 추가하고 해당 인덱스를 반환
+
+            return weatherId;
         }
 
         // 버퍼 내용 중 실제 데이터만 잘라 파일에 저장하는 헬퍼
