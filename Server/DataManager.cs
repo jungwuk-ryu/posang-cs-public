@@ -441,7 +441,7 @@ namespace Client
                 int lastIdx = GetLastIndex(radarBuffer);
                 byte[] radarToSave = new byte[lastIdx];
                 Array.Copy(radarBuffer, radarToSave, lastIdx);
-                string filename = "./" + radarNames[i] + ".rdt";
+                string filename = "./" + radarNames[i].Trim('\0') + ".rdt";
                 File.WriteAllBytes(filename, radarToSave);
             }
         }
