@@ -118,6 +118,8 @@ namespace Server
 
                 mainForm.FormClosed += (s, e) =>
                 {
+                    DataManager dm = DataManager.GetInstance();
+                    dm.SaveAll();
                     Close();
                 };
 

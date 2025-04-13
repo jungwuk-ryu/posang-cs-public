@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace Client
 {
@@ -17,9 +19,15 @@ namespace Client
         private byte[][] radarData;
         private List<Tuple<int, int>>[] weather2RadarDtCache = new List<Tuple<int, int>>[1024 * 1024]; // [1024 * 1024][100][2]
         private List<string> radarNames = new List<string>();
-        // timeData는 더 이상 사용하지 않음
+        private System.Threading.Timer saveTimer;
+        private readonly TimeSpan saveInterval = TimeSpan.FromMinutes(5); // 5분
 
-        private DataManager() { } // 생성자 접근 방지
+
+        private DataManager() {
+            // 타이머 초기화: 5분 후 첫 실행, 이후 5분마다 실행
+            saveTimer = new System.Threading.Timer(SaveAllCallback, null, saveInterval, saveInterval);
+
+        } 
 
         public static DataManager GetInstance()
         {
@@ -29,6 +37,19 @@ namespace Client
                 instance.LoadData();
             }
             return instance;
+        }
+
+        private void SaveAllCallback(object state)
+        {
+            try
+            {
+                SaveAll();
+            }
+            catch (Exception ex)
+            {
+                // 예외 처리 로깅 등
+                Console.WriteLine("SaveAll 중 오류: " + ex.Message);
+            }
         }
 
         private void LoadData()
