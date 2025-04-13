@@ -174,11 +174,25 @@ namespace Server
             }
         }
 
-
-        private void bulkButton_Click(object sender, EventArgs e)
+        private void pasteDataBtn_Click(object sender, EventArgs e)
         {
-            MonthlyDataForm form = new MonthlyDataForm();
-            form.Show();
+            try
+            {
+                string clipboardText = Clipboard.GetText();
+
+                if (string.IsNullOrWhiteSpace(clipboardText))
+                {
+                    MessageBox.Show("클립보드에 텍스트 데이터가 없습니다.");
+                    return;
+                }
+
+                DataManager.GetInstance().AddFullDataFromClipboard(clipboardText);
+                MessageBox.Show("클립보드 데이터를 성공적으로 추가했습니다.", "성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"데이터 추가 중 오류 발생: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

@@ -58,6 +58,7 @@ namespace Server
             this.button2 = new System.Windows.Forms.Button();
             this.weatherDataBtn = new System.Windows.Forms.Button();
             this.bulkButton = new System.Windows.Forms.Button();
+            this.pasteDataBtn = new System.Windows.Forms.Button();
             this.mainFlowLayoutPanel.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.SuspendLayout();
@@ -72,6 +73,7 @@ namespace Server
             this.mainFlowLayoutPanel.Controls.Add(this.button2);
             this.mainFlowLayoutPanel.Controls.Add(this.weatherDataBtn);
             this.mainFlowLayoutPanel.Controls.Add(this.bulkButton);
+            this.mainFlowLayoutPanel.Controls.Add(this.pasteDataBtn);
             this.mainFlowLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.mainFlowLayoutPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.mainFlowLayoutPanel.Location = new System.Drawing.Point(0, 0);
@@ -350,7 +352,7 @@ namespace Server
             // 
             this.button2.Location = new System.Drawing.Point(8, 229);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(105, 23);
+            this.button2.Size = new System.Drawing.Size(151, 23);
             this.button2.TabIndex = 8;
             this.button2.Text = "데이터 추가";
             this.button2.UseVisualStyleBackColor = true;
@@ -360,20 +362,29 @@ namespace Server
             // 
             this.weatherDataBtn.Location = new System.Drawing.Point(8, 258);
             this.weatherDataBtn.Name = "weatherDataBtn";
-            this.weatherDataBtn.Size = new System.Drawing.Size(105, 23);
+            this.weatherDataBtn.Size = new System.Drawing.Size(151, 23);
             this.weatherDataBtn.TabIndex = 10;
             this.weatherDataBtn.Text = "날씨 데이터 추가";
             this.weatherDataBtn.UseVisualStyleBackColor = true;
-            this.weatherDataBtn.Click += new System.EventHandler(this.bulkButton_Click);
             // 
             // bulkButton
             // 
             this.bulkButton.Location = new System.Drawing.Point(8, 287);
             this.bulkButton.Name = "bulkButton";
-            this.bulkButton.Size = new System.Drawing.Size(105, 23);
+            this.bulkButton.Size = new System.Drawing.Size(151, 23);
             this.bulkButton.TabIndex = 11;
             this.bulkButton.Text = "벌크 데이터 추가(개발용)";
             this.bulkButton.UseVisualStyleBackColor = true;
+            // 
+            // pasteDataBtn
+            // 
+            this.pasteDataBtn.Location = new System.Drawing.Point(8, 316);
+            this.pasteDataBtn.Name = "pasteDataBtn";
+            this.pasteDataBtn.Size = new System.Drawing.Size(151, 23);
+            this.pasteDataBtn.TabIndex = 8;
+            this.pasteDataBtn.Text = "클립보드 데이터 추가";
+            this.pasteDataBtn.UseVisualStyleBackColor = true;
+            this.pasteDataBtn.Click += new System.EventHandler(this.RadarDataAddButton);
             // 
             // MainForm
             // 
@@ -422,5 +433,6 @@ namespace Server
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button weatherDataBtn;
         private System.Windows.Forms.Button bulkButton;
+        private System.Windows.Forms.Button pasteDataBtn;
     }
 }

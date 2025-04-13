@@ -279,5 +279,52 @@ namespace Client
             int lst = GetLastIndex(weatherData) - WEATHER_DATA_SIZE;
             return lst < DATA_START_INDEX ? DATA_START_INDEX : lst;
         }
+
+        public void AddFullDataFromClipboard(string clipboardText)
+        {
+            var lines = clipboardText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+
+            foreach (var line in lines)
+            {
+                var parts = line.Split('\t');
+                if (parts.Length < 76)
+                    continue;
+
+                // ----- [날씨 데이터] -----
+                int date = int.Parse(parts[0]);
+                int timeVal = int.Parse(parts[1]);
+                byte waveHeight = byte.Parse(parts[2]);
+                byte rain = byte.Parse(parts[3]);
+                byte snow = byte.Parse(parts[4]);
+                byte windIn = byte.Parse(parts[5]);
+                byte windOut = byte.Parse(parts[6]);
+                string direction = parts[7];
+                byte skyIn = byte.Parse(parts[8]);
+                byte skyOut = byte.Parse(parts[9]);
+
+                int weatherId = AddWeatherData(date, timeVal, waveHeight, rain, snow, windIn, windOut, direction, skyIn, skyOut);
+
+                // ----- [레이더 데이터] -----
+                for (int i = 0; i < 6; i++) // i = 0~5 → radarIdx로 사용
+                {
+                    int offset = 10 + i * 11;
+
+                    byte value1 = byte.Parse(parts[offset]);
+                    byte value2 = byte.Parse(parts[offset + 1]);
+                    byte value3 = byte.Parse(parts[offset + 2]);
+                    byte value4 = byte.Parse(parts[offset + 3]);
+                    byte value5 = byte.Parse(parts[offset + 4]);
+                    byte value6 = byte.Parse(parts[offset + 5]);
+                    byte value7 = byte.Parse(parts[offset + 6]);
+                    byte value8 = byte.Parse(parts[offset + 7]);
+                    byte value9 = byte.Parse(parts[offset + 8]);
+
+                    AddRadarData(i, weatherId, value1, value2, value3, value4, value5, value6, value7, value8, value9);
+                }
+            }
+        }
+
+
     }
 }
+      
