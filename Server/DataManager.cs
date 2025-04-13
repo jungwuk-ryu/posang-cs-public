@@ -26,11 +26,12 @@ namespace Client
             if (instance == null)
             {
                 instance = new DataManager();
+                instance.LoadData();
             }
             return instance;
         }
 
-        public void LoadData()
+        private void LoadData()
         {
             // time.dt 파일을 읽지 않고, weather.dt 만 사용 (날씨 데이터에 날짜와 시간이 포함됨)
             weatherData = GetFileData("./weather.dt");
@@ -103,7 +104,6 @@ namespace Client
                 int date = BitConverter.ToInt32(weatherData, i + 1);
                 int recordYear = date / 10000;
                 int recordMonth = (date / 100) % 100;
-                Console.WriteLine("y : " + recordYear + " , m : " + recordMonth + " :: 기준y" + year + " :: 기준m" + month);
                 if (recordYear == year && recordMonth == month)
                 {
                     WeatherRecord rec = new WeatherRecord();

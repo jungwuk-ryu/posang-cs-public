@@ -31,9 +31,6 @@ namespace Client
         {
             InitializeComponent();
 
-            // DataManager에서 파일 등 데이터를 메모리로 읽어들임
-            DataManager.GetInstance().LoadData();
-
             // 필터용 콤보박스의 초기화
             LoadFilterControls();
 
